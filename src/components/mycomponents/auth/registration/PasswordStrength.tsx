@@ -1,5 +1,5 @@
 import { passwordMatcher, validatePasswordInformation } from "@/validations/passwordValidator";
-import type { PasswordStrengthProps, PasswordCriteriaListProps } from "@/types/types";
+import type { PasswordStrengthProps, PasswordCriteriaListProps } from "@/types/auth/authtypes";
 
 // Sub-component for Checklist Validation
 const PasswordCriteriaList = ({ checks }: PasswordCriteriaListProps) => {

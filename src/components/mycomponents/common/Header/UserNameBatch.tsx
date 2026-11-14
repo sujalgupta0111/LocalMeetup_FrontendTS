@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import type { StoredUserData } from "@/types/interface";
+import type { StoredUserData } from "@/types/auth/authinterface";
 // LocalStorage me save hone wale data ka interface
 
 

@@ -1,7 +1,6 @@
 import { Navigate, type RouteObject } from "react-router-dom";
 
 import MainLayout from "@/layouts/DashBoardLayout";
-import ProtectedRoute from "../protected/ProtectedRoute";
 import ComingSoon from "../protected/ComingSoon";
 import HomePage from "@/pages/HomePage";
 import { dashboardRouteSegments, routePaths } from "@/routes/routepaths/routePaths";

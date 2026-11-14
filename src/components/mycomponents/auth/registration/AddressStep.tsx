@@ -1,7 +1,7 @@
 
 import { Input } from "@/components/mycomponents/ui";
 import { MapPin } from "lucide-react";
-import type{ AddressStepProps } from "@/types/types";
+import type{ AddressStepProps } from "@/types/auth/authtypes";
 
 
 

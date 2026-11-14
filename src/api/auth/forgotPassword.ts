@@ -1,6 +1,6 @@
 import { userServiceApiClient } from "@/api/axios";
 import type { AxiosError } from "axios";
-import type { ApiErrorResponse } from "@/types/interface";
+import type { ApiErrorResponse } from "@/types/auth/authinterface";
 
 
 const getApiMessage = (error: unknown, fallbackMessage: string): string => {

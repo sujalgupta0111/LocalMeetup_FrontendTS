@@ -1,5 +1,5 @@
 import { userServiceApiClient } from "@/api/axios";
-import type { RegistrationFormData, RegistrationPayload } from "@/types/interface";
+import type { RegistrationFormData, RegistrationPayload } from "@/types/auth/authinterface";
 
 
 const mapData = (userData: RegistrationFormData): RegistrationPayload => {

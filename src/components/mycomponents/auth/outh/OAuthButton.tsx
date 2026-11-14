@@ -6,7 +6,7 @@ import {
 
 import { useState } from "react";
 import { LoaderCircle } from "lucide-react";
-import type { OAuthButtonProps } from "@/types/types";
+import type { OAuthButtonProps } from "@/types/auth/authtypes";
 
 
 const OAuthButton = ({

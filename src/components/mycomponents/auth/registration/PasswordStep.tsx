@@ -1,7 +1,7 @@
 import { Input } from "@/components/mycomponents/ui";
 import PasswordStrength from "./PasswordStrength";
 import { passwordMatcher } from "@/validations/passwordValidator";
-import type { PasswordStepProps } from "@/types/types";
+import type { PasswordStepProps } from "@/types/auth/authtypes";
 
 
 

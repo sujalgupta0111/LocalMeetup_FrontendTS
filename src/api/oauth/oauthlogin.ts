@@ -1,8 +1,8 @@
 import { userServiceApiClient } from "@/api/axios";
 import { validateJwt } from "@/validations";
-import type { OAuthAuthResponse } from "@/types/interface";
-import type { OAuthPopupMessage } from "@/types/types";
-import type { OAuthProvider } from "@/types/types";
+import type { OAuthAuthResponse } from "@/types/auth/authinterface";
+import type { OAuthPopupMessage } from "@/types/auth/authtypes";
+import type { OAuthProvider } from "@/types/auth/authtypes";
 
 
 

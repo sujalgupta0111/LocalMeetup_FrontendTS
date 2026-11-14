@@ -1,6 +1,6 @@
 
 import { loginPageBrandLogoText } from "@/constants/pagecostants";
-import type { BrandLogoProps } from "@/types/interface";
+import type { BrandLogoProps } from "@/types/auth/authinterface";
 
 export const BrandLogo = ({
   loginPageBrandLogo = loginPageBrandLogoText,

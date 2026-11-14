@@ -1,5 +1,5 @@
 import OAuthButton from "@/components/mycomponents/auth/outh/OAuthButton";
-import type {OAuthAuthResponse} from "@/types/interface";
+import type {OAuthAuthResponse} from "@/types/auth/authinterface";
 import {
   DiscordIcon,
   FacebookIcon,
@@ -12,7 +12,7 @@ import { useNavigate } from "react-router-dom";
 import { loginSuccess } from "@/store/slices/authSlice";
 import type { AppDispatch } from "@/store/store";
 import { routePaths } from "@/routes/routepaths/routePaths";
-import type { OAuthProvider } from "@/types/types";
+import type { OAuthProvider } from "@/types/auth/authtypes";
 import { notification } from "@/utils/notificationUtils";
 
 type Provider = OAuthProvider;

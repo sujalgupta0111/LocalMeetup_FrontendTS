@@ -1,5 +1,5 @@
 
-import { LoginModal } from "@/components/mycomponents/modal/LoginModal";
+import { LoginModal } from "@/components/mycomponents/auth/modal/LoginModal";
 import { AnimatedBorder } from "@/components/mycomponents/ui";
 import ThemeToggle from "@/components/icons/ThemeToggle";
 import {Footer} from "@/components/mycomponents/common";

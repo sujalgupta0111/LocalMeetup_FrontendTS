@@ -1,4 +1,4 @@
-import type { LoginResponse } from "@/types/interface";
+import type { LoginResponse } from "@/types/auth/authinterface";
 
 const API_BASE_URL = "http://localhost:7070/users";
 

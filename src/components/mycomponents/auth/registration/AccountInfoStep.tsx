@@ -1,6 +1,6 @@
 
 import { Input } from "@/components/mycomponents/ui";
-import type{ AccountInfoStepProps } from "@/types/types";
+import type{ AccountInfoStepProps } from "@/types/auth/authtypes";
 
 
 

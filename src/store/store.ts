@@ -7,7 +7,7 @@ import cartReducer from "./slices/cartSlice";
 import locationReducer from "./slices/locationSlice";
 import userReducer from "./slices/userSlice";
 import uiReducer from "./slices/uiSlice";
-import chatReducer from "../chat/store/slices/chatSlice";
+import chatReducer from "./slices/chatSlice";
 
 export const stores = configureStore({
   reducer: {

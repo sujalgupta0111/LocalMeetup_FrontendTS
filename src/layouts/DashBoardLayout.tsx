@@ -4,7 +4,6 @@ import {
   Header,
   Sidebar,
   Footer,
-  SecondaryNav,
 } from "@/components/mycomponents/common";
 
 const DashBoardLayout = () => {
