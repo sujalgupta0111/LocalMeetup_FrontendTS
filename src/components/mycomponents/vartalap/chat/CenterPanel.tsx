@@ -133,7 +133,6 @@ export const CenterPanel: React.FC<CenterPanelProps> = ({ sendTyping }) => {
     if (!inputText.trim() && attachments.length === 0) return;
 
     if (editingMessage) {
-      // Edit mode
       try {
         await messagesApi.editMessage(editingMessage.id, inputText.trim());
         setEditingMessage(null);

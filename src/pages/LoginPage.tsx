@@ -6,6 +6,7 @@ import {Footer} from "@/components/mycomponents/common";
 
 export default function LoginPage() {
   return (
+    <>
     <main className="relative min-h-screen overflow-hidden bg-background px-4 py-8 sm:px-6">
       <div className="absolute right-4 top-4 z-20">
         <ThemeToggle />
@@ -81,9 +82,12 @@ export default function LoginPage() {
           </AnimatedBorder>
 
           {/* ================= FOOTER ================= */}
-      <Footer />
+     
         </div>
       </div>
+      
     </main>
+    <Footer />
+    </>
   );
 }

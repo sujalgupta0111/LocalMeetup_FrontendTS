@@ -10,6 +10,7 @@ export const routePaths = {
   dashboardViber: "/dashboard/viber",
   dashboardShop: "/dashboard/shop",
   dashboardPosts: "/dashboard/posts",
+  dashboardBlog: "/dashboard/blog",
   dashboardSettings: "/dashboard/settings",
   dashboardProfile: "/dashboard/profile",
   dashboardAlias: "/dashboard2",
@@ -21,6 +22,7 @@ export const dashboardRouteSegments = {
   viber: "viber",
   shop: "shop",
   posts: "posts",
+  blog: "blog",
   settings: "settings",
   profile: "profile",
 } as const;

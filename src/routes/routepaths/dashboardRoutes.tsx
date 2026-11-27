@@ -5,6 +5,9 @@ import ComingSoon from "../protected/ComingSoon";
 import HomePage from "@/pages/HomePage";
 import { dashboardRouteSegments, routePaths } from "@/routes/routepaths/routePaths";
 import { VartalapPage } from "@/pages/VartalapPage";
+import { ViberPage } from "@/pages/ViberPage";
+import { PostsPage } from "@/pages/PostsPage";
+import { TweetPage } from "@/pages/TweetPage";
 
 const dashboardRoutes: RouteObject[] = [
   {
@@ -28,7 +31,7 @@ const dashboardRoutes: RouteObject[] = [
           },
           {
             path: dashboardRouteSegments.viber,
-            element: <ComingSoon title="Viber" description="Live vibes coming soon." />,
+            element: <ViberPage />,
           },
           {
             path: dashboardRouteSegments.shop,
@@ -36,7 +39,7 @@ const dashboardRoutes: RouteObject[] = [
           },
           {
             path: dashboardRouteSegments.posts,
-            element: <ComingSoon title="Posts" description="Community posts coming soon." />,
+            element: <PostsPage />,
           },
           {
             path: dashboardRouteSegments.settings,
@@ -45,6 +48,10 @@ const dashboardRoutes: RouteObject[] = [
           {
             path: dashboardRouteSegments.profile,
             element: <Navigate to={routePaths.dashboard} replace />,
+          },
+          {
+            path: dashboardRouteSegments.blog,
+            element: <TweetPage />,
           },
         ],
       },

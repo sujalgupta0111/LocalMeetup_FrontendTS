@@ -9,6 +9,7 @@ import {
   PanelLeftOpen,
   Radio,
   Settings,
+  BookOpen ,
   ShoppingBag,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -38,6 +39,7 @@ const primaryItems: SidebarItemData[] = [
   { label: "Viber", icon: Radio, to: routePaths.dashboardViber },
   { label: "Shop", icon: ShoppingBag, to: routePaths.dashboardShop },
   { label: "Posts", icon: FileText, to: routePaths.dashboardPosts },
+  { label: "Blog", icon: BookOpen , to: routePaths.dashboardBlog },
 ];
 
 const utilityItems: SidebarItemData[] = [

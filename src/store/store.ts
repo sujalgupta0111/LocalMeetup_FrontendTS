@@ -8,6 +8,9 @@ import locationReducer from "./slices/locationSlice";
 import userReducer from "./slices/userSlice";
 import uiReducer from "./slices/uiSlice";
 import chatReducer from "./slices/chatSlice";
+import viberReducer from "./slices/viberSlice";
+import postsReducer from "./slices/postsSlice";
+import tweetsReducer from "./slices/tweetsSlice";
 
 export const stores = configureStore({
   reducer: {
@@ -17,6 +20,9 @@ export const stores = configureStore({
     user: userReducer,
     ui: uiReducer,
     chat: chatReducer,
+    viber: viberReducer,
+    posts: postsReducer,
+    tweets: tweetsReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
