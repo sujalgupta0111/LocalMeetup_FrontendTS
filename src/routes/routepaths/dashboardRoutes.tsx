@@ -8,6 +8,7 @@ import { VartalapPage } from "@/pages/VartalapPage";
 import { ViberPage } from "@/pages/ViberPage";
 import { PostsPage } from "@/pages/PostsPage";
 import { TweetPage } from "@/pages/TweetPage";
+import {ShopPage} from "@/pages/ShopPage";
 
 const dashboardRoutes: RouteObject[] = [
   {
@@ -35,7 +36,7 @@ const dashboardRoutes: RouteObject[] = [
           },
           {
             path: dashboardRouteSegments.shop,
-            element: <ComingSoon title="Shop" description="Marketplace coming soon." />,
+            element: <ShopPage />,
           },
           {
             path: dashboardRouteSegments.posts,

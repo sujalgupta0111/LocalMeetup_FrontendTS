@@ -11,6 +11,9 @@ import chatReducer from "./slices/chatSlice";
 import viberReducer from "./slices/viberSlice";
 import postsReducer from "./slices/postsSlice";
 import tweetsReducer from "./slices/tweetsSlice";
+import shopProductsReducer from "./shop/productSlice";
+import shopFiltersReducer from "./shop/filterSlice";
+import shopWishlistReducer from "./shop/wishlistSlice";
 
 export const stores = configureStore({
   reducer: {
@@ -23,6 +26,9 @@ export const stores = configureStore({
     viber: viberReducer,
     posts: postsReducer,
     tweets: tweetsReducer,
+    shopProducts: shopProductsReducer,
+    shopFilters: shopFiltersReducer,
+    shopWishlist: shopWishlistReducer,
   },
   middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({

@@ -1,11 +1,15 @@
 
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
+import type { ShopCartItem } from "@/types/shop";
+import { shopStorage } from "@/utils/shop/storage";
 
 export interface Product {
   id: string | number;
   name: string;
   price: number;
+  quantity?: number;
+  variantId?: string;
   [key: string]: unknown;
 }
 
@@ -21,15 +25,33 @@ interface CartState {
 interface UpdateQuantityPayload {
   productId: Product["id"];
   quantity: number;
+  variantId?: string;
 }
 
-const initialState: CartState = {
-  items: [],
-  totalPrice: 0,
-};
+interface RemoveItemPayload {
+  productId: Product["id"];
+  variantId?: string;
+}
 
 const calculateTotalPrice = (items: CartItem[]): number =>
   items.reduce((total, item) => total + item.price * item.quantity, 0);
+
+const persistedItems = shopStorage.getCartItems() as CartItem[];
+
+const initialState: CartState = {
+  items: persistedItems,
+  totalPrice: calculateTotalPrice(persistedItems),
+};
+
+const matchesItem = (
+  item: CartItem,
+  productId: Product["id"],
+  variantId?: string
+): boolean => {
+  if (item.id !== productId) return false;
+  if (variantId !== undefined) return item.variantId === variantId;
+  return true;
+};
 
 const cartSlice = createSlice({
   name: "cart",
@@ -37,62 +59,76 @@ const cartSlice = createSlice({
   reducers: {
     addToCart: (state, action: PayloadAction<Product>) => {
       const product = action.payload;
+      const addQty = Math.max(1, product.quantity ?? 1);
 
       const existingItem = state.items.find(
-        (item) => item.id === product.id
+        (item) =>
+          item.id === product.id && item.variantId === product.variantId
       );
 
       if (existingItem) {
-        existingItem.quantity += 1;
+        existingItem.quantity = Math.min(99, existingItem.quantity + addQty);
       } else {
         state.items.push({
           ...product,
-          quantity: 1,
+          quantity: Math.min(99, addQty),
         });
       }
 
       state.totalPrice = calculateTotalPrice(state.items);
+      shopStorage.saveCartItems(state.items as unknown as ShopCartItem[]);
     },
 
     removeFromCart: (
       state,
-      action: PayloadAction<Product["id"]>
+      action: PayloadAction<Product["id"] | RemoveItemPayload>
     ) => {
-      const productId = action.payload;
+      const payload = action.payload;
+      const productId =
+        typeof payload === "object" && payload !== null
+          ? payload.productId
+          : payload;
+      const variantId =
+        typeof payload === "object" && payload !== null
+          ? payload.variantId
+          : undefined;
 
       state.items = state.items.filter(
-        (item) => item.id !== productId
+        (item) => !matchesItem(item, productId, variantId)
       );
 
       state.totalPrice = calculateTotalPrice(state.items);
+      shopStorage.saveCartItems(state.items as unknown as ShopCartItem[]);
     },
 
     updateQuantity: (
       state,
       action: PayloadAction<UpdateQuantityPayload>
     ) => {
-      const { productId, quantity } = action.payload;
+      const { productId, quantity, variantId } = action.payload;
 
-      const item = state.items.find(
-        (item) => item.id === productId
+      const item = state.items.find((item) =>
+        matchesItem(item, productId, variantId)
       );
 
       if (item) {
         if (quantity <= 0) {
           state.items = state.items.filter(
-            (item) => item.id !== productId
+            (i) => !matchesItem(i, productId, variantId)
           );
         } else {
-          item.quantity = quantity;
+          item.quantity = Math.min(99, quantity);
         }
       }
 
       state.totalPrice = calculateTotalPrice(state.items);
+      shopStorage.saveCartItems(state.items as unknown as ShopCartItem[]);
     },
 
     clearCart: (state) => {
       state.items = [];
       state.totalPrice = 0;
+      shopStorage.saveCartItems([]);
     },
   },
 });

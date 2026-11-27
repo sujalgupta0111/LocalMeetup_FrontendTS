@@ -8,10 +8,16 @@ Source: `src/store/store.ts`
 |---|---|---|
 | `auth` | `authSlice.ts` | Auth identity/token/loading/theme |
 | `chat` | `chatSlice.ts` | Conversations/messages/realtime UI |
-| `cart` | `cartSlice.ts` | Cart state |
-| `location` | `locationSlice.ts` | Selected location/GPS |
-| `user` | `userSlice.ts` | User profile state |
-| `ui` | `uiSlice.ts` | UI state |
+| `cart` | `slices/cartSlice.ts` | Shopping cart state with localStorage persistence |
+| `location` | `slices/locationSlice.ts` | Selected location/GPS |
+| `user` | `slices/userSlice.ts` | User profile state |
+| `ui` | `slices/uiSlice.ts` | UI state |
+| `viber` | `slices/viberSlice.ts` | Viber short-video reels feed & playback state |
+| `posts` | `slices/postsSlice.ts` | Posts & blog articles feed state |
+| `tweets` | `slices/tweetsSlice.ts` | Tweets timeline & thread state |
+| `shopProducts` | `shop/productSlice.ts` | Shop catalog, details, Buy Now & orders state |
+| `shopFilters` | `shop/filterSlice.ts` | Shop search, filters, price range & sorting |
+| `shopWishlist` | `shop/wishlistSlice.ts` | Shop wishlist product IDs |
 
 ## Auth slice
 
